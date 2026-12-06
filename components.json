@@ -1,0 +1,21 @@
+{
+  "$schema": "https://shadcnui.com/schema/registry-item.json",
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "typescript": true,
+  "tailwind": {
+    "config": ""
+  },
+  "style": "custom",
+  "rsc": true,
+  "tsx": true,
+  "cssVariables": true,
+  "baseColor": "slate",
+  "tailwindVersion": "4",
+  "cssFile": "src/app/globals.css"
+}

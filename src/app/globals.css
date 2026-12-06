@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F8F9F5;
+  --foreground: #17221B;
+
+  --primary: #166534;
+  --primary-foreground: #FFFFFF;
+
+  --surface: #FFFFFF;
+  --secondary-foreground: #647067;
+  --muted: #DCFCE7;
+  --border: #E2E8E0;
+
+  --lost: #B45309;
+  --found: #15803D;
+
+  --destructive: #B91C1C;
+  --destructive-foreground: #FFFFFF;
+
+  --ring: #166534;
+
+  --foundit-radius: 0.75rem;
+
+  --foundit-font-heading: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+
+  --foundit-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --foundit-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --foundit-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-surface: var(--surface);
+  --color-muted-foreground: var(--secondary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-input: #6b776f;
+  --color-border: var(--border);
+  --color-lost: var(--lost);
+  --color-found: var(--found);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+  --radius: var(--foundit-radius);
+  --font-sans: var(--font-body);
+  --font-heading: var(--foundit-font-heading);
+  --shadow-sm: var(--foundit-shadow-sm);
+  --shadow: var(--foundit-shadow);
+  --shadow-md: var(--foundit-shadow-md);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--foundit-font-heading);
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
