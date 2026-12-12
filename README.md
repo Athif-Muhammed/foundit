@@ -1,8 +1,17 @@
 # FoundIt
 
+> **Project Status: Not Completed (Work in Progress)** — Core UI and Cloudflare Workers (`vinext`) configuration are in place, while full Supabase migration setup, production authentication, and end-to-end verification remain to be completed.
+
 Lost something? Let's find it.
 
 FoundIt is a community-powered lost-and-found platform that connects people who lose belongings with people who find them. Initially targeted at colleges and campuses, architected to support additional communities without major rewrites.
+
+## Planned / Future Changes
+
+- **Authentication & Sign-in**: Replace the basic magic-link sign-in with full Email/Password sign-in & sign-up, password reset, OAuth providers, and live signed-in/sign-out state in the navbar.
+- **Supabase Database Setup**: Apply all migrations (`001`–`004`) to the production Supabase project, configure custom SMTP / Auth URL allowlists, and verify RLS policies and storage uploads.
+- **Cloudflare Workers Production Deployment**: Configure production environment variables/secrets (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) on Cloudflare Workers and validate all routes end-to-end.
+- **QA & Testing**: Run full E2E (`test:e2e`) and accessibility (`test:a11y`) suites against a live Supabase instance.
 
 ## Tech stack
 

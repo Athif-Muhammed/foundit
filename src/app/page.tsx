@@ -46,50 +46,45 @@ export default async function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="flex-1">
-        <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <main id="main-content" className="flex-1">
+        <section className="px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="flex items-center justify-center gap-2 mb-6">
-              <div className="h-10 w-10 rounded-lg bg-primary flex items-center justify-center text-primary-foreground text-sm font-heading font-semibold">
-                F
-              </div>
-              <h1 className="font-heading font-bold text-2xl tracking-tight">FoundIt</h1>
-            </div>
-            <h2 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight mb-6">
+            <span className="inline-flex items-center rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-primary mb-5">
+              Campus Lost &amp; Found
+            </span>
+            <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight mb-5">
               Lost something? Let&rsquo;s find it.
-            </h2>
-            <p className="text-lg sm:text-xl text-secondary-foreground max-w-2xl mx-auto leading-relaxed mb-10">
+            </h1>
+            <p className="text-lg sm:text-xl text-secondary-foreground max-w-2xl mx-auto leading-relaxed mb-9">
               A community-powered lost-and-found platform for colleges and campuses.
               Report what you&rsquo;ve lost or found, get matched, and recover your belongings.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button size="lg" className="w-full sm:w-auto" asChild>
+              <Button size="lg" className="min-h-11 w-full sm:w-auto" asChild>
                 <Link href="/report/lost">I lost something <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
-              <Button variant="outline" size="lg" className="w-full sm:w-auto" asChild>
+              <Button variant="outline" size="lg" className="min-h-11 w-full sm:w-auto" asChild>
                 <Link href="/report/found">I found something</Link>
               </Button>
             </div>
           </div>
         </section>
 
-        <section className="px-4 py-12 sm:px-6 lg:px-8 bg-surface/50">
+        <section className="px-4 py-12 sm:px-6 lg:px-8 bg-surface/60 border-y border-border/60">
           <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col sm:flex-row justify-between items-end gap-4 mb-8">
+            <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-4 mb-8">
               <div>
-                <h3 className="font-heading text-2xl font-semibold">Recent listings</h3>
-                <p className="text-sm text-secondary-foreground">
+                <h2 className="font-heading text-2xl font-semibold">Recent listings</h2>
+                <p className="text-sm text-secondary-foreground mt-1">
                   Active lost and found items across your community.
                 </p>
               </div>
-              <div className="hidden sm:block">
-                <div className="flex gap-2">
-                  {CATEGORIES.slice(0, 4).map((cat) => (
-                    <Button key={cat} variant="outline" size="sm" className="px-3" asChild>
-                      <Link href={`/browse?category=${encodeURIComponent(cat)}`}>{cat}</Link>
-                    </Button>
-                  ))}
-                </div>
+              <div className="flex flex-wrap gap-2">
+                {CATEGORIES.map((cat) => (
+                  <Button key={cat} variant="outline" size="sm" className="min-h-9 px-3" asChild>
+                    <Link href={`/browse?category=${encodeURIComponent(cat)}`}>{cat}</Link>
+                  </Button>
+                ))}
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -106,9 +101,23 @@ export default async function Home() {
                 />
               ))}
               {activeItems.length === 0 && (
-                <div className="col-span-3 flex flex-col items-center justify-center py-16 text-center">
-                  <p className="text-secondary-foreground">{unavailable ? 'Listings are temporarily unavailable.' : 'No active listings yet.'}</p>
-                </div>
+                <Card className="col-span-full">
+                  <CardContent className="flex flex-col items-center justify-center py-12 text-center gap-4">
+                    <p className="text-secondary-foreground max-w-md">
+                      {unavailable
+                        ? 'Listings are temporarily unavailable while the database is connecting or initializing.'
+                        : 'No active listings yet. Be the first to report a lost or found item.'}
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-3">
+                      <Button asChild>
+                        <Link href="/report/lost">Report lost item</Link>
+                      </Button>
+                      <Button variant="outline" asChild>
+                        <Link href="/browse">Browse all</Link>
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
               )}
             </div>
           </div>

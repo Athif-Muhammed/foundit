@@ -28,18 +28,18 @@ export default async function Browse({ searchParams }: { searchParams: Promise<R
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
+      <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
         <h1 className="mb-6 font-heading text-2xl font-bold">Browse listings</h1>
-        <form className="mb-6 grid gap-4 rounded-xl border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="space-y-2"><Label htmlFor="q">Search listings</Label><Input id="q" name="q" defaultValue={q} maxLength={100} /></div>
+        <form className="mb-6 grid gap-4 rounded-xl border border-border bg-surface p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
+          <div className="space-y-2"><Label htmlFor="q">Search listings</Label><Input id="q" name="q" defaultValue={q} maxLength={100} placeholder="Keywords, colour, brand..." /></div>
           <div className="space-y-2"><Label htmlFor="type">Report type</Label>
-            <select id="type" name="type" defaultValue={type ?? ''} className="block h-11 w-full rounded-md border px-2">
+            <select id="type" name="type" defaultValue={type ?? ''} className="block h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <option value="">All</option><option value="lost">Lost</option><option value="found">Found</option>
             </select>
           </div>
-          <div className="space-y-2"><Label htmlFor="category">Category</Label><Input id="category" name="category" defaultValue={category} maxLength={100} /></div>
+          <div className="space-y-2"><Label htmlFor="category">Category</Label><Input id="category" name="category" defaultValue={category} maxLength={100} placeholder="e.g. Electronics" /></div>
           <div className="space-y-2"><Label htmlFor="community">Community</Label>
-            <select id="community" name="community" defaultValue={community ?? ''} className="block h-11 w-full rounded-md border px-2">
+            <select id="community" name="community" defaultValue={community ?? ''} className="block h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <option value="">All communities</option>
               {communityResult?.data?.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
             </select>

@@ -26,8 +26,8 @@ export function ListingCard({
   imageUrl,
   community,
 }: ListingCardProps) {
-  const typeConfig: Record<string, { variant: "default" | "success"; label: string }> = {
-    lost: { variant: "default", label: "Lost" },
+  const typeConfig: Record<string, { variant: "warning" | "success"; label: string }> = {
+    lost: { variant: "warning", label: "Lost" },
     found: { variant: "success", label: "Found" },
   };
 
@@ -36,9 +36,9 @@ export function ListingCard({
   return (
     <Link
       href={`/items/${id}`}
-      className="group block"
+      className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <div className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm transition-all hover:shadow-md">
+      <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm transition-all group-hover:border-primary/40 group-hover:shadow-md">
         {imageUrl && (
           <div className="relative h-48 overflow-hidden">
             <Image
@@ -62,7 +62,7 @@ export function ListingCard({
         )}
         <div className="p-4 flex-1 flex flex-col">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <Badge variant={type === "lost" ? "default" : "success"}>
+            <Badge variant={typeInfo.variant}>
               {typeInfo.label}
             </Badge>
             <span className="text-sm text-secondary-foreground">{category}</span>
